@@ -92,13 +92,10 @@ services:
 
   cvat_ui:
     build:
-      context: .
-      args:
-        http_proxy:
-        https_proxy:
-        no_proxy:
-        socks_proxy:
-      dockerfile: Dockerfile.ui
+      context: ..
+      dockerfile: cvat/Dockerfile.ui.ecocloud
+    # keep any existing labels/networks/etc below this untouched
+
 
   cvat_clickhouse:
     ports:

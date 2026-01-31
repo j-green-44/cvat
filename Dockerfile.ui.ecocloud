@@ -1,0 +1,14 @@
+FROM cvat/ui:dev
+
+USER root
+
+RUN mkdir -p /usr/share/nginx/html/ecocloud
+
+COPY ecocloud_platform/cvat/ui_overrides/ecocloud-mode.css /usr/share/nginx/html/ecocloud/ecocloud-mode.css
+COPY ecocloud_platform/cvat/ui_overrides/ecocloud-mode.js  /usr/share/nginx/html/ecocloud/ecocloud-mode.js
+COPY ecocloud_platform/cvat/ui_overrides/ecocloud-guardrails.js /usr/share/nginx/html/ecocloud/ecocloud-guardrails.js
+
+RUN sed -i 's#</head>#<script>window.ECOCLOUD_MODE=true;</script>\n<link rel="stylesheet" href="/ecocloud/ecocloud-mode.css" />\n<script defer src="/ecocloud/ecocloud-mode.js"></script>\n<script defer src="/ecocloud/ecocloud-guardrails.js"></script>\n</head>#' /usr/share/nginx/html/index.html
+
+# Return to the default user (good practice). If this fails, delete this line.
+USER nginx
